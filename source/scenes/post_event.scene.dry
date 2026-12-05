@@ -522,7 +522,7 @@ if (Q.year >= 1930 && !Q.return_to_normalcy) {
         } else if (Q.kpd_truce) {
             Q.workers_nsdap -= 4 * Q.strife_size / 12;
             Q.unemployed_nsdap -= 6 * Q.strife_size / 12;
-            Q.new_middle_nsdap -= 4 * Q.strife_size / 12;
+            Q.new_middle_nsdap -= 2 * Q.strife_size / 12;
         }
     }
 }
