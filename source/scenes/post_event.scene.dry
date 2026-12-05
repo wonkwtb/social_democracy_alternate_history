@@ -488,36 +488,41 @@ if (Q.month_actions >= 1) {
 Q.far_right_force = Q.sa_strength*Q.sa_militancy + Q.sh_strength*Q.sh_militancy;
 Q.rfb_force = Q.rfb_strength*Q.rfb_militancy;
 Q.democracy_force = Q.rb_strength*Q.rb_militancy;
-if (Q.spd_prussia = 1) Q.democracy_force += Q.prussian_police_strength*Q.prussian_police_militancy*Q.prussian_police_loyalty;
-if (Q.kpd_truce) Q.democracy_force += Q.rfb_force;
+
+if (Q.spd_prussia) {
+    Q.democracy_force += Q.prussian_police_strength*Q.prussian_police_militancy*Q.prussian_police_loyalty;
+}
+if (Q.kpd_truce) {
+    Q.democracy_force += Q.rfb_force;
+}
 
 Q.strife_size = 0;
-Q.strife_size += Q.sa_militancy*0.8;
-Q.strife_size += (Q.rfb_militancy + Q.sh_militancy)/2;
-Q.strife_size += Q.strife/100;
+Q.strife_size += Q.sa_militancy * 0.8;
+Q.strife_size += (Q.rfb_militancy + Q.sh_militancy) / 2;
+Q.strife_size += Q.strife / 100;
 
 if (Q.year >= 1930 && !Q.return_to_normalcy) {
-    if (Q.far_right_force > Q.democracy_force && Q.far_right_force > Q.rfb_force) Q.pro_republic -= Q.strife_size/12;
-    else if (Q.democracy_force >= Q.far_right_force && Q.democracy_force > Q.rfb_force) {
+    if (Q.far_right_force > Q.democracy_force && Q.far_right_force > Q.rfb_force) Q.pro_republic -= Q.strife_size / 12;
+    else if (Q.democracy_force >= Q.far_right_force && (!Q.kpd_truce && Q.democracy_force > Q.rfb_force || Q.kpd_truce && (Q.democracy_force - Q.rfb_force) > Q.rfb_force)) {
         if (Q.democracy_force > Q.pro_republic) Q.pro_republic += 0.1;
         if (Q.pro_republic < (Q.spd_votes + Q.ddp_votes + Q.z_votes - 3)) Q.pro_republic += 0.1;
     }
     else if (Q.rfb_force >= Q.far_right_force && (Q.rfb_force >= Q.democracy_force || Q.kpd_truce)) {
-        Q.workers_kpd += 4*Q.strife_size/12;
-        Q.unemployed_kpd += 6*Q.strife_size/12;
-        Q.new_middle_kpd += 2*Q.strife_size/12;
+        Q.workers_kpd += 4 * Q.strife_size / 12;
+        Q.unemployed_kpd += 6 * Q.strife_size / 12;
+        Q.new_middle_kpd += 2 * Q.strife_size / 12;
         if (!Q.kpd_truce) {
-            Q.workers_nsdap -= 2*Q.strife_size/12;
-            Q.unemployed_nsdap -= 3*Q.strife_size/12;
-            Q.new_middle_nsdap -= 1*Q.strife_size/12;
-            Q.workers_spd -= 2*Q.strife_size/12;
-            Q.unemployed_spd -= 3*Q.strife_size/12;
-            Q.new_middle_spd -= 1*Q.strife_size/12;
-            Q.pro_republic -= Q.strife_size/12;
-        else if (Q.kpd_truce) {
-            Q.workers_nsdap -= 4*Q.strife_size/12;
-            Q.unemployed_nsdap -= 6*Q.strife_size/12;
-            Q.new_middle_nsdap -= 2*Q.strife_size/12;
+            Q.workers_nsdap -= 2 * Q.strife_size / 12;
+            Q.unemployed_nsdap -= 3 * Q.strife_size / 12;
+            Q.new_middle_nsdap -= 1 * Q.strife_size / 12;
+            Q.workers_spd -= 2 * Q.strife_size / 12;
+            Q.unemployed_spd -= 3 * Q.strife_size / 12;
+            Q.new_middle_spd -= 1 * Q.strife_size / 12;
+            Q.pro_republic -= Q.strife_size / 12;
+        } else if (Q.kpd_truce) {
+            Q.workers_nsdap -= 4 * Q.strife_size / 12;
+            Q.unemployed_nsdap -= 6 * Q.strife_size / 12;
+            Q.new_middle_nsdap -= 4 * Q.strife_size / 12;
         }
     }
 }
