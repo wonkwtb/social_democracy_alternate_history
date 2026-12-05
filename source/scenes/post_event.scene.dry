@@ -344,6 +344,7 @@ if (Q.month_actions >= 1) {
         Q.sh_strength += 100/12;
         if (Q.sa_banned && Q.sa_strength > Q.old_sa_strength) Q.sa_strength -= 30/12;
         if (Q.sh_banned && Q.sh_strength > Q.old_sh_strength) Q.sh_strength -= 30/12;
+        Q.rfb_strength += 60*(socialism/100)/12;
     } else if (Q.year == 1931) {
         Q.catholics_z += 2/12;
         Q.rural_dvp -= 8/12;
@@ -359,6 +360,7 @@ if (Q.month_actions >= 1) {
         Q.old_middle_nsdap += 10/12;
         Q.rural_other -= 5/12;
         Q.rural_nsdap += 9/12;
+        Q.rfb_strength += 60*(socialism/100)/12;
         // TODO: economic policies should reduce NSDAP rurals
         if (!Q.works_program) {
             Q.old_middle_dvp -= 6/12;
