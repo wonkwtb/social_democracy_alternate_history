@@ -536,7 +536,7 @@ if (Q.month_actions >= 1) {
             }
         }
     }
-    if (!Q.return_to_normalcy && Q.new_middle_nsdap_normalized > 0) {
+    if (Q.new_middle_nsdap_normalized > 0) {
         Q.new_middle_nsdap -= confronting_antisemitism/12
         Q.new_middle_ddp += confronting_antisemitism/12
     }
