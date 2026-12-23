@@ -347,8 +347,8 @@ if (Q.month_actions >= 1) {
             Q.new_middle_ddp -= 3/12;
             Q.old_middle_ddp -= 3/12;
         } else if (Q.democratization > 3) {
-            Q.new_middle_ddp -= 3*(1 - pro_republic)/100/12;
-            Q.old_middle_ddp -= 3*(1 - pro_republic)/100/12;
+            Q.new_middle_ddp -= 3*(100 - pro_republic)/100/12;
+            Q.old_middle_ddp -= 3*(100 - pro_republic)/100/12;
         }
         if (Q.pacifism <= 3) {
             Q.new_middle_ddp -= 2/12;
@@ -396,8 +396,8 @@ if (Q.month_actions >= 1) {
             Q.old_middle_ddp -= 4/12;
             Q.new_middle_ddp -= 4/12;
         else if (Q.democratization > 3) {
-            Q.old_middle_ddp -= 4*(1 - pro_republic)/100/12;
-            Q.new_middle_ddp -= 4*(1 - pro_republic)/100/12;
+            Q.old_middle_ddp -= 4*(100 - pro_republic)/100/12;
+            Q.new_middle_ddp -= 4*(100 - pro_republic)/100/12;
         }
         if (Q.pacifism <= 3) {
             Q.old_middle_ddp -= 4/12;
