@@ -47,6 +47,8 @@ on-arrival: prussian_police_loyalty += 0.05; prussian_police_loyalty += 0.05 if 
 
 The bureaucracy is deeply reactionary, and many abuse their power to favor the political right. By removing the pro-monarchy and pro-dictatorship elements, we can democratize it. Some of our opponents claim that we are infringing on individual freedoms, but perhaps the security of the republic requires it.
 
+[? if public_hs >= 3 : Thanks to our expansion of public secondary schools, we have a growing pool of educated, working-class candidates to fill the vacated posts, including within the police administration. ?]
+
 @ban_sa
 view-if: nazi_urgency >= 3 and sa_banned == 0
 on-arrival: sa_strength *= 0.9; sa_strength *= 0.75 if prussian_police_loyalty >= 0.75; sa_banned = 1; dvp_relation -= 3; prussian_police_loyalty -= 0.05; sa_militancy -= 0.05; sa_ban_timer = 6;
