@@ -293,6 +293,45 @@ if (Q.month_actions >= 1) {
             Q.rural_nsdap += 4/12;
         }
     }
+    if (Q.reformist_plan_time >= Q.time) {
+    if (Q.unemployed >= 8) Q.unemployed *= 0.995;
+    if (Q.unemployed >= 24) Q.unemployed *= 0.995;
+    if (Q.economy_growth < -4) {
+        Q.economic_growth += 0.6;
+    } else if (Q.economic_growth < 0) {
+        Q.economic_growth += 0.4;
+    } else if (Q.economic_growth < 4) {
+        Q.economic_growth += 0.2;
+    }
+    if (Q.inflation < -4) {
+        Q.inflation += 0.3;
+    } else if (Q.inflation < 0) {
+        Q.inflation += 0.2;
+    } else if (Q.inflation < 4) {
+        Q.inflation += 0.1;
+    }
+    if (Q.srpd_formed && Q.srpd_in_government) {
+        Q.workers_srpd += 4/12;
+        Q.new_middle_srpd += 4/12;
+        Q.old_middle_srpd += 2/12;
+        Q.rural_srpd += 4/12;
+        Q.catholics_srpd += 2/12;
+    }
+    if (Q.ddp_in_government) {
+        Q.workers_ddp += 2/12;
+        Q.new_middle_ddp += 4/12;
+        Q.old_middle_ddp += 3/12;
+        Q.rural_ddp += 2/12;
+        Q.unemployed_ddp += 2/12;
+    }
+    if (Q.z_in_government) {
+        Q.workers_z += 3/12;
+        Q.new_middle_z += 2/12;
+        Q.old_middle_z += 2/12;
+        Q.rural_z += 2/12;
+        Q.unemployed_z += 3/12
+        Q.catholics_z += 4/12;
+    }
 
     ////////////////////////// annual support changes
     if (Q.year == 1929) {
