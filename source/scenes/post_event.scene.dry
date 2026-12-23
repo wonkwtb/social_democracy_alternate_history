@@ -19,7 +19,7 @@ Q.socialism = Math.round(Q.socialism);
 if (Q.pro_republic < 0) {
     Q.pro_republic = 0;
 }
-if (Q.pro_republic > 100) {
+if (Q.pro_republic >= 100) {
     Q.pro_republic = 99;
 }
 // re-calculate party support
