@@ -536,6 +536,10 @@ if (Q.month_actions >= 1) {
             }
         }
     }
+    if (!Q.return_to_normalcy && Q.new_middle_nsdap_normalized > 0) {
+        Q.new_middle_nsdap -= confronting_antisemitism/12
+        Q.new_middle_ddp += confronting_antisemitism/12
+    }
     // prevent forever support if the economy is bad
     if (Q.year >= 1934 && (Q.inflation >= 8 || Q.unemployed >= 20) && Q.pro_republic <= 45 && Q.spd_in_government) {
         if (Q.workers_spd_normalized > 40) {
