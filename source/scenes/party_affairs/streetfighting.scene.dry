@@ -10,9 +10,9 @@ tags: party_affairs; antifascism
 
 Battles rage on the streets between the Nazi SA, nationalist Stahlhelm, communist Rotfrontkämpferbund (RFB), and our own Reichsbanner. In some parts of the country, conditions are nearing civil war levels, as dozens of people are killed each month.
 
-We must do something to protect the workers against these predations.
+We must do something to protect the workers against these depredations.
 
-# - @battle: Test our defense units in battle against the fascists!
+- @battle: Test our defense units in battle against the fascists!
 - @arm_rb: Increase training and armaments for the Reichsbanner.
 - @if_training: Train union members to fight as part of the Iron Front.
 - @prussian_police_training: Use the Prussian police to help train the Reichsbanner.
@@ -21,11 +21,10 @@ We must do something to protect the workers against these predations.
 - @easy_discard
 
 @battle
-view-if: rb_militancy > 0.1 and rb_militancy < 0.5
-on-arrival: rb_militancy += 0.1; sa_strength += 40; rb_strength -= 100; 
-max-visits: 1
+view-if: rb_militancy > 0.1 and rb_militancy < 0.5 and radicalization > rb_battle
+on-arrival: rb_militancy += 0.1; sa_strength += 40; rb_strength -= 100; z_relation -= 5; ddp_relation -= 3; reformist_dissent += 5; left_dissent -= 3; rb_battle += 1
 
-Many Reichsbanner members are not ready for actual fighting, and thus quit. However, the remainder are toughened as a result. Our confrontations also provide ample recruiting material for the Nazi SA.
+Many Reichsbanner members are not ready for actual fighting, and thus quit. However, the remainder are toughened as a result. Our confrontations also provide ample recruiting material for the Nazi SA, while our moderate coalition partners are alarmed by our newfound aggressiveness.
 
 @arm_rb
 subtitle: -[+ rb_militarization_cost +] resource
