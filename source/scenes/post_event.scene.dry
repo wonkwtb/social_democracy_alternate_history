@@ -311,20 +311,23 @@ if (Q.month_actions >= 1) {
         Q.unemployed += 3/12;
         Q.inflation -= 1/12;
         // increase NSDAP vote share
-        Q.new_middle_nsdap += 10/12;
         Q.old_middle_nsdap += 10/12;
         if (Q.democratization < 3) {
             Q.new_middle_ddp -= 3/12;
-        } else if (Q.democratization >= 3) {
-            Q.new_middle_ddp -= 3*(100 - pro_republic)/100/12;
+            Q.new_middle_nsdap += 5/12;
+        } else {
+            Q.new_middle_ddp -= 3*(100 - Q.pro_republic)/100/12;
+            Q.new_middle_nsdap += 5*(100 - Q.new_middle_ddp_normalized)/100/12;
         }
         if (Q.pacifism < 3) {
             Q.new_middle_ddp -= 2/12;
-        } else if (Q.pacifism >= 3) {
-            Q.new_middle_ddp -= 2*nationalism/100/12;
+            Q.new_middle_nsdap += 5/12;
+        } else {
+            Q.new_middle_ddp -= 2*Q.nationalism/100/12;
+            Q.new_middle_nsdap += 5*(100 - Q.new_middle_ddp_normalized)/100/12;
         }
         Q.new_middle_dvp -= 5/12;
-        Q.workers_kpd += 12*socialism/100/12;
+        Q.workers_kpd += 12*Q.socialism/100/12;
         Q.rural_dnvp -= 12/12;
         Q.rural_nsdap += 7/12;
         Q.unemployed_nsdap += 16/12;
@@ -346,19 +349,25 @@ if (Q.month_actions >= 1) {
         if (Q.democratization <= 3) {
             Q.new_middle_ddp -= 3/12;
             Q.old_middle_ddp -= 3/12;
-        } else if (Q.democratization > 3) {
-            Q.new_middle_ddp -= 3*(100 - pro_republic)/100/12;
-            Q.old_middle_ddp -= 3*(100 - pro_republic)/100/12;
+            Q.new_middle_nsdap += 5/12;
+            Q.old_middle_nsdap += 5/12;
+        } else {
+            Q.new_middle_ddp -= 3*(100 - Q.pro_republic)/100/12;
+            Q.old_middle_ddp -= 3*(100 - Q.pro_republic)/100/12;
+            Q.new_middle_nsdap += 5*(100 - Q.new_middle_ddp_normalized)/100/12;
+            Q.old_middle_nsdap += 5*(100 - Q.old_middle_ddp_normalized)/100/12;
         }
         if (Q.pacifism <= 3) {
             Q.new_middle_ddp -= 2/12;
             Q.old_middle_ddp -= 3/12;
-        } else if (Q.pacifism > 3) {
-            Q.new_middle_ddp -= 2*nationalism/100/12;
-            Q.old_middle_ddp -= 3*nationalism/100/12;
+            Q.new_middle_nsdap += 5/12;
+            Q.old_middle_nsdap += 5/12;
+        } else {
+            Q.new_middle_ddp -= 2*Q.nationalism/100/12;
+            Q.old_middle_ddp -= 3*Q.nationalism/100/12;
+            Q.new_middle_nsdap += 5*(100 - Q.new_middle_ddp_normalized)/100/12;
+            Q.old_middle_nsdap += 5*(100 - Q.old_middle_ddp_normalized)/100/12;
         }
-        Q.new_middle_nsdap += 10/12;
-        Q.old_middle_nsdap += 10/12;
         Q.new_middle_other += 4/12;
         Q.old_middle_other += 4/12;
         Q.unemployed_nsdap += 8/12;
@@ -371,10 +380,10 @@ if (Q.month_actions >= 1) {
             Q.old_middle_nsdap += 5/12;
             Q.workers_nsdap += 2/12;
             Q.workers_other += 5/12;
-            Q.workers_kpd += 5*socialism/100/12;
+            Q.workers_kpd += 5*Q.socialism/100/12;
         }
         if (Q.nationalization_progress > 0) {
-            Q.workers_kpd += 5*socialism/100/12;
+            Q.workers_kpd += 5*Q.socialism/100/12;
         }
         Q.old_sa_strength = Q.sa_strength;
         Q.old_sh_strength = Q.sh_strength;
@@ -386,25 +395,29 @@ if (Q.month_actions >= 1) {
         if (Q.sh_banned && Q.sh_strength > Q.old_sh_strength) {
             Q.sh_strength -= 30/12;
         }
-        Q.rfb_strength += 60*(socialism/100)/12;
+        Q.rfb_strength += 60*Q.socialism/100/12;
     } else if (Q.year == 1931) {
         Q.catholics_z += 2/12;
         Q.rural_dvp -= 8/12;
         Q.old_middle_dvp -= 8/12;
         Q.new_middle_dvp -= 8/12;
         if (Q.democratization <= 3) {
-            Q.old_middle_ddp -= 4/12;
             Q.new_middle_ddp -= 4/12;
-        else if (Q.democratization > 3) {
-            Q.old_middle_ddp -= 4*(100 - pro_republic)/100/12;
-            Q.new_middle_ddp -= 4*(100 - pro_republic)/100/12;
+            Q.old_middle_ddp -= 4/12;
+            Q.old_middle_nsdap += 5/12;
+        } else {
+            Q.new_middle_ddp -= 4*(100 - Q.pro_republic)/100/12;
+            Q.old_middle_ddp -= 4*(100 - Q.pro_republic)/100/12;
+            Q.old_middle_nsdap += 5*(100 - Q.old_middle_ddp_normalized)/100/12;
         }
         if (Q.pacifism <= 3) {
-            Q.old_middle_ddp -= 4/12;
             Q.new_middle_ddp -= 4/12;
-        else if (Q.pacifism > 3) {
-            Q.old_middle_ddp -= 4*nationalism/100/12;
-            Q.new_middle_ddp -= 4*nationalism/100/12;
+            Q.old_middle_ddp -= 4/12;
+            Q.old_middle_nsdap += 5/12;
+        } else {
+            Q.new_middle_ddp -= 4*Q.nationalism/100/12;
+            Q.old_middle_ddp -= 4*Q.nationalism/100/12;
+            Q.old_middle_nsdap += 5*(100 - Q.old_middle_ddp_normalized)/100/12;
         }
         Q.old_sa_strength = Q.sa_strength;
         Q.old_sh_strength = Q.sh_strength;
@@ -417,10 +430,9 @@ if (Q.month_actions >= 1) {
             Q.sh_strength -= 15/12;
         }
         Q.sa_militancy += 0.1/12;
-        Q.old_middle_nsdap += 10/12;
         Q.rural_other -= 5/12;
         Q.rural_nsdap += 9/12;
-        Q.rfb_strength += 60*(socialism/100)/12;
+        Q.rfb_strength += 60*Q.socialism/100/12;
         // TODO: economic policies should reduce NSDAP rurals
         if (!Q.works_program) {
             Q.old_middle_dvp -= 6/12;
@@ -428,13 +440,13 @@ if (Q.month_actions >= 1) {
             Q.rural_dvp -= 6/12;
             Q.workers -= 4/12;
             Q.unemployed_nsdap += 7/12;
-            Q.unemployed_kpd += 5*socialism/100/12;
+            Q.unemployed_kpd += 5*Q.socialism/100/12;
             Q.rural_other -= 12/12;
             Q.rural_nsdap += 12/12;
             Q.new_middle_nsdap += 12/12;
             Q.old_middle_nsdap += 12/12;
             Q.workers_nsdap += 2/12;
-            Q.workers_kpd += 10*socialism/100/12;
+            Q.workers_kpd += 10*Q.socialism/100/12;
             Q.old_sa_strength = Q.sa_strength;
             Q.old_sh_strength = Q.sh_strength;
             Q.sa_strength += 100/12;
@@ -455,8 +467,8 @@ if (Q.month_actions >= 1) {
             Q.rural_nsdap += 4/12;
         }
         if (Q.nationalization_progress > 0) {
-            Q.unemployed_kpd += 5*socialism/100/12;            
-            Q.workers_kpd += 10*socialism/100/12;
+            Q.unemployed_kpd += 5*Q.socialism/100/12;            
+            Q.workers_kpd += 10*Q.socialism/100/12;
         }
     } else if (Q.year == 1932) {
         Q.old_middle_other -= 7/12;
@@ -474,9 +486,9 @@ if (Q.month_actions >= 1) {
             Q.new_middle_nsdap += 10/12;
             Q.old_middle_nsdap += 10/12;
             Q.unemployed_nsdap += 8/12;
-            Q.unemployed_kpd += 5*socialism/100/12;
+            Q.unemployed_kpd += 5*Q.socialism/100/12;
             Q.workers_nsdap += 3/12;
-            Q.workers_kpd += 8*socialism/100/12;
+            Q.workers_kpd += 8*Q.socialism/100/12;
             Q.old_sa_strength = Q.sa_strength;
             Q.sa_strength += 200/12;
             if (Q.sa_banned && Q.sa_strength > Q.old_sa_strength) {
@@ -504,8 +516,8 @@ if (Q.month_actions >= 1) {
             Q.new_middle_nsdap += 2/12;
         }
         if (Q.nationalization_progress > 0) {
-            Q.unemployed_kpd += 5*socialism/100/12;
-            Q.workers_kpd += 8*socialism/100/12;
+            Q.unemployed_kpd += 5*Q.socialism/100/12;
+            Q.workers_kpd += 8*Q.socialism/100/12;
         }
     } else if (Q.year >= 1933) {
         if (Q.return_to_normalcy) {
